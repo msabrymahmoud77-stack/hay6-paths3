@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اختيار المسارات والشعب — مدرسة الثانوية بنات بالحي السادس</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body { background: #f0f4f8; margin: 0; padding: 20px; color: #1f2d3d; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 18px; }
+    .header { background: #1a5276; color: #fff; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header h2 { margin: 0 0 4px; font-size: 20px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.92; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .school-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid rgba(255,255,255,0.65); flex-shrink: 0; }
+    .student-table { width: 100%; border-collapse: collapse; margin: 14px 0; background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #d5dfe6; }
+    .student-table th, .student-table td { padding: 12px 14px; border-bottom: 1px solid #e3eaf0; text-align: right; font-size: 16px; }
+    .student-table thead th { background: #1a5276; color: #fff; font-weight: bold; }
+    .student-table tbody th { width: 34%; background: #f4f8fb; color: #1a5276; font-weight: bold; }
+    .student-table tbody td { color: #1f2d3d; font-weight: 700; font-size: 17px; }
+    .student-table tbody tr:last-child th, .student-table tbody tr:last-child td { border-bottom: none; }
+    .content { padding: 22px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input, select, button { width: 100%; padding: 11px; border-radius: 8px; font-size: 15px; margin-bottom: 12px; }
+    input, select { border: 1.5px solid #cfd8dc; outline: none; background: #fff; }
+    button { border: none; background: #1a5276; color: #fff; font-weight: bold; cursor: pointer; }
+    button:hover { background: #154360; }
+    .btn-sm { width: auto; padding: 8px 14px; font-size: 13px; margin: 0; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); }
+    .btn-save { background: #1e8449; }
+    .btn-save:hover { background: #196f3d; }
+    .btn-danger { background: #922b21; }
+    .btn-danger:hover { background: #78281f; }
+    .btn-open { background: #1e8449; }
+    .btn-close { background: #c0392b; }
+    .btn-clear { background: #5d6d7e; }
+    .btn-clear:hover { background: #4a5568; }
+    .info-box { background: #f8f9fa; border: 1px solid #e1e8ed; border-radius: 8px; padding: 14px; margin: 14px 0; line-height: 1.9; }
+    .status-banner { padding: 14px; border-radius: 10px; margin-bottom: 16px; font-weight: bold; text-align: center; font-size: 15px; }
+    .status-open { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+    .status-closed { background: #fdedec; color: #c0392b; border: 1px solid #f5b7b1; }
+    .msg { padding: 12px; border-radius: 8px; margin-top: 10px; font-weight: bold; display: none; text-align: center; }
+    .error { background: #fdedec; color: #c0392b; display: block; }
+    .success { background: #eafaf1; color: #1e8449; display: block; }
+    .warning { background: #fef9e7; color: #9a7d0a; display: block; }
+    .hidden { display: none; }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row-actions button { flex: 1; min-width: 180px; }
+    .hint { font-size: 13px; color: #5d6d7e; margin-top: -6px; margin-bottom: 12px; line-height: 1.6; }
+    .toggle-box { background: #f8f9fa; border: 1px solid #d5dbdb; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div>
+        <h2>مدرسة الثانوية بنات بالحي السادس</h2>
+        <p>إدارة المنيا التعليمية — اختيار المسارات والشعب</p>
+      </div>
+      <div class="header-actions">
+        <img src="data:image/jpeg;base64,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" alt="شعار مدرسة الثانوية بنات بالحي السادس" class="school-logo">
+        <button type="button" class="btn-sm" onclick="toggleAdminLogin()">لوحة الإدارة</button>
+      </div>
+    </div>
+
+    <div class="content">
+      <div id="regBanner" class="status-banner status-open">التسجيل متاح حالياً</div>
+
+      <div id="studentFormArea">
+        <label for="codeInput">كود الطالبة</label>
+        <input type="text" id="codeInput" placeholder="أدخلي كود الطالبة" inputmode="numeric">
+
+        <label for="pinInput">الرقم السري</label>
+        <input type="password" id="pinInput" placeholder="أدخلي الرقم السري الخاص بكِ">
+        <div class="hint">الرقم السري يتم توليدُه تلقائياً لكل كود طالبة من لوحة الإدارة.</div>
+
+        <button type="button" onclick="searchStudent()">عرض البيانات</button>
+      </div>
+
+      <div id="msgBox" class="msg"></div>
+
+      <div id="studentBox" class="hidden">
+        <table class="student-table" aria-label="بيانات الطالبة">
+          <thead>
+            <tr>
+              <th>البيان</th>
+              <th>بيانات الطالبة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>الاسم</th><td id="stName"></td></tr>
+            <tr><th>الكود</th><td id="stCode"></td></tr>
+            <tr><th>الصف</th><td id="stGrade"></td></tr>
+            <tr><th>الفصل</th><td id="stClass"></td></tr>
+            <tr><th>اللغة الثانية</th><td id="stLang"></td></tr>
+          </tbody>
+        </table>
+
+        <div id="selectionControls">
+          <label for="systemSelect">النظام التعليمي</label>
+          <select id="systemSelect" onchange="renderChoices()">
+            <option value="">-- اختاري النظام --</option>
+            <option value="بكالوريا">بكالوريا</option>
+            <option value="ثانوية عامة">ثانوية عامة</option>
+          </select>
+
+          <div id="choiceContainer"></div>
+          <div class="row-actions">
+            <button type="button" id="saveBtn" class="btn-save" onclick="saveChoice()">تأكيد وحفظ</button>
+            <button type="button" class="btn-clear" onclick="clearDisplayedStudent()">مسح البيانات المعروضة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- صندوق الرقم السري داخل الصفحة -->
+  <div id="adminLoginCard" class="card hidden">
+    <div class="header">
+      <div>
+        <h2>دخول لوحة الإدارة</h2>
+        <p>أدخل الرقم السري للمتابعة</p>
+      </div>
+      <button type="button" class="btn-sm" onclick="hideAdminLogin()">إغلاق</button>
+    </div>
+    <div class="content">
+      <label for="adminPinInput">الرقم السري</label>
+      <input type="password" id="adminPinInput" placeholder=" ">
+      <div class="row-actions">
+        <button type="button" onclick="verifyAdminPin()">دخول</button>
+      </div>
+      <div id="pinMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- لوحة الإدارة -->
+  <div id="adminCard" class="card hidden">
+    <div class="header">
+      <div>
+        <h2>لوحة الإدارة (مقفولة برقم سري)</h2>
+        <p>التحكم في فتح/غلق التسجيل، استيراد البيانات وتصدير النتائج</p>
+      </div>
+      <button type="button" class="btn-sm" onclick="lockAdmin()">قفل اللوحة</button>
+    </div>
+    <div class="content">
+      <div class="toggle-box">
+        <label>حالة التسجيل للطالبات:</label>
+        <div id="adminRegStateText" style="margin-bottom:10px;font-weight:bold;"></div>
+        <button type="button" id="toggleRegBtn" onclick="toggleRegistration()"></button>
+      </div>
+
+      <label for="dataFile">رفع ملف البيانات (Excel: .xlsx / .xlsm / .xls أو .csv)</label>
+      <input type="file" id="dataFile" accept=".xlsx,.xlsm,.xls,.csv" onchange="importFile(event)">
+      <div id="sheetBox" class="hidden">
+        <label for="sheetSelect">اختر ورقة العمل داخل ملف الإكسيل</label>
+        <select id="sheetSelect" onchange="loadSelectedSheet()"></select>
+      </div>
+
+      <div class="hint">
+        حالة مكتبة الإكسيل: <strong id="libStatus">جاري التحقق...</strong><br>
+        لو المكتبة غير متاحة، ارفع ملف <strong>CSV</strong> وسيعمل فوراً بدون نت.
+      </div>
+      <div class="row-actions">
+        <button type="button" onclick="exportPinsCSV()">تصدير: كلمات المرور.csv</button>
+        <button type="button" onclick="exportCSV()">تصدير: اختيار المسارات والشعب.csv</button>
+        <button type="button" class="btn-danger" onclick="clearSavedChoices()">مسح الاختيارات المحفوظة</button>
+      </div>
+      <p id="adminStatus" style="margin-top:10px;font-weight:bold;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PIN = "2026";
+  const STORAGE_STUDENTS = "hay6_students_v11";
+  const STORAGE_CHOICES = "hay6_choices_v11";
+  const STORAGE_REG_OPEN = "hay6_reg_open_v11";
+  const MAX_EDITS = 3;
+
+  const CLOUD_CONFIG = {
+    APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwljEkqWOOEasIHzxa6OE3bdYudnDxKRsDIlrswwifUCg3IUqhTibDeBBVOWg1DZO_3cg/exec",
+    FORM_ACTION_URL: "",
+    ENTRY_CODE: "",
+    ENTRY_NAME: "",
+    ENTRY_GRADE: "",
+    ENTRY_CLASS: "",
+    ENTRY_LANG2: "",
+    ENTRY_SYSTEM: "",
+    ENTRY_CHOICE: "",
+    ENTRY_TIME: ""
+  };
+
+  let students = safeLoad(STORAGE_STUDENTS, []);
+  let choices = safeLoad(STORAGE_CHOICES, {});
+  let isRegOpen = safeLoad(STORAGE_REG_OPEN, true);
+  let currentStudent = null;
+  let currentWorkbook = null;
+  let rawRows = [];
+  let headerRowIdx = 0;
+
+  function safeLoad(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v !== null ? JSON.parse(v) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSave(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function updateRegUI() {
+    const banner = document.getElementById("regBanner");
+    const formArea = document.getElementById("studentFormArea");
+    const stateText = document.getElementById("adminRegStateText");
+    const toggleBtn = document.getElementById("toggleRegBtn");
+
+    if (isRegOpen) {
+      banner.className = "status-banner status-open";
+      banner.innerText = "التسجيل متاح حالياً";
+      formArea.classList.remove("hidden");
+      if (stateText) {
+        stateText.innerText = "التسجيل مفتوح حالياً ويمكن للطالبات تسجيل اختياراتهن.";
+        stateText.style.color = "#1e8449";
+      }
+      if (toggleBtn) {
+        toggleBtn.className = "btn-close";
+        toggleBtn.innerText = "إغلاق التسجيل الآن";
+      }
+    } else {
+      banner.className = "status-banner status-closed";
+      banner.innerText = "تم إغلاق التسجيل من قبل إدارة المدرسة";
+      formArea.classList.add("hidden");
+      document.getElementById("studentBox").classList.add("hidden");
+      if (stateText) {
+        stateText.innerText = "التسجيل مغلق حالياً ولا يمكن لأي طالبة الدخول أو التعديل.";
+        stateText.style.color = "#c0392b";
+      }
+      if (toggleBtn) {
+        toggleBtn.className = "btn-open";
+        toggleBtn.innerText = "فتح التسجيل الآن";
+      }
+    }
+  }
+
+  function toggleRegistration() {
+    isRegOpen = !isRegOpen;
+    safeSave(STORAGE_REG_OPEN, isRegOpen);
+    updateRegUI();
+    showMsg("", "");
+  }
+
+  updateRegUI();
+
+  const XLSX_CDNS = [
+    "https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"
+  ];
+
+  function loadXLSXLibrary() {
+    const statusEl = document.getElementById("libStatus");
+    if (typeof XLSX !== "undefined") {
+      statusEl.innerText = "جاهزة (Excel + CSV)";
+      return;
+    }
+    let idx = 0;
+    function tryNext() {
+      if (idx >= XLSX_CDNS.length) {
+        statusEl.innerText = "غير متاحة حالياً (استخدم CSV أو تأكد من الإنترنت)";
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = XLSX_CDNS[idx++];
+      s.onload = function() { statusEl.innerText = "جاهزة (Excel + CSV)"; };
+      s.onerror = tryNext;
+      document.head.appendChild(s);
+    }
+    tryNext();
+  }
+  loadXLSXLibrary();
+
+  function normalizeCode(val) {
+    const arMap = { '٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
+    return String(val === null || val === undefined ? "" : val)
+      .replace(/[٠-٩]/g, function(d) { return arMap[d]; })
+      .replace(/\.0+$/, "")
+      .replace(/[^0-9A-Za-z]/g, "")
+      .trim();
+  }
+
+  function generatePin(code) {
+    let hash = 0;
+    const str = "HAY6_" + code;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+    const num = Math.abs(hash) % 9000 + 1000;
+    return String(num);
+  }
+
+  function showMsg(text, type) {
+    const el = document.getElementById("msgBox");
+    if (!text) { el.className = "msg"; el.innerText = ""; return; }
+    el.className = "msg " + type;
+    el.innerText = text;
+  }
+
+  function toggleAdminLogin() {
+    const adminCard = document.getElementById("adminCard");
+    if (!adminCard.classList.contains("hidden")) { lockAdmin(); return; }
+    document.getElementById("adminLoginCard").classList.remove("hidden");
+    document.getElementById("pinMsg").className = "msg";
+    document.getElementById("adminPinInput").value = "";
+    document.getElementById("adminPinInput").focus();
+  }
+
+  function hideAdminLogin() {
+    document.getElementById("adminLoginCard").classList.add("hidden");
+  }
+
+  function verifyAdminPin() {
+    const pin = document.getElementById("adminPinInput").value.trim();
+    const pinMsg = document.getElementById("pinMsg");
+    if (pin === ADMIN_PIN) {
+      document.getElementById("adminLoginCard").classList.add("hidden");
+      document.getElementById("adminCard").classList.remove("hidden");
+      updateRegUI();
+      document.getElementById("adminStatus").innerText = "عدد الطالبات المحمّلات: " + students.length;
+    } else {
+      pinMsg.className = "msg error";
+      pinMsg.innerText = "الرقم السري غير صحيح.";
+    }
+  }
+
+  function clearDisplayedStudent() {
+    currentStudent = null;
+    document.getElementById("studentBox").classList.add("hidden");
+    document.getElementById("selectionControls").classList.remove("hidden");
+    document.getElementById("stName").innerText = "";
+    document.getElementById("stCode").innerText = "";
+    document.getElementById("stGrade").innerText = "";
+    document.getElementById("stClass").innerText = "";
+    document.getElementById("stLang").innerText = "";
+    document.getElementById("systemSelect").value = "";
+    document.getElementById("choiceContainer").innerHTML = "";
+    document.getElementById("saveBtn").innerText = "تأكيد وحفظ";
+    document.getElementById("codeInput").value = "";
+    document.getElementById("pinInput").value = "";
+    showMsg("تم مسح البيانات المعروضة. يمكنكِ إدخال كود ورقم سري جديدين.", "warning");
+    document.getElementById("codeInput").focus();
+  }
+
+  function lockAdmin() {
+    document.getElementById("adminCard").classList.add("hidden");
+  }
+
+  function detectDelimiter(line) {
+    const commas = (line.match(/,/g) || []).length;
+    const semis = (line.match(/;/g) || []).length;
+    return semis > commas ? ";" : ",";
+  }
+
+  function parseCSVLine(line, delim) {
+    const res = [];
+    let cur = "", inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') inQuotes = !inQuotes;
+      else if (ch === delim && !inQuotes) { res.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    res.push(cur.trim());
+    return res;
+  }
+
+  function importFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const statusEl = document.getElementById("adminStatus");
+    document.getElementById("sheetBox").classList.add("hidden");
+    currentWorkbook = null;
+
+    const ext = file.name.split(".").pop().toLowerCase();
+
+    if (ext === "xlsx" || ext === "xlsm" || ext === "xls") {
+      if (typeof XLSX === "undefined") {
+        statusEl.innerText = "تعذّر تحميل مكتبة قراءة Excel. ارفع ملف CSV أو تحقق من الاتصال بالإنترنت.";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          currentWorkbook = XLSX.read(data, { type: "array" });
+          const sel = document.getElementById("sheetSelect");
+          sel.innerHTML = "";
+          let firstDataIdx = 0;
+          let foundPreferred = false;
+          currentWorkbook.SheetNames.forEach(function(name, i) {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = name;
+            const norm = name.trim();
+            if (!foundPreferred && norm !== "كلمات المرور" && norm !== "اختيار المسارات والشعب" && norm !== "اختيارات المسار والشعب") {
+              firstDataIdx = i;
+              foundPreferred = true;
+            }
+            sel.appendChild(opt);
+          });
+          sel.value = String(firstDataIdx);
+          document.getElementById("sheetBox").classList.remove("hidden");
+          loadSelectedSheet();
+        } catch (err) {
+          statusEl.innerText = "تعذّر فتح ملف الإكسيل: " + err.message;
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    } else if (ext === "csv") {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const text = ev.target.result.replace(/^\uFEFF/, "");
+        const lines = text.split(/\r?\n/).filter(function(l) { return l.trim(); });
+        if (!lines.length) { statusEl.innerText = "الملف فارغ."; return; }
+        const delim = detectDelimiter(lines[0]);
+        rawRows = lines.map(function(l) { return parseCSVLine(l, delim); });
+        autoDetectAndSave();
+      };
+      reader.readAsText(file, "utf-8");
+    } else {
+      statusEl.innerText = "صيغة غير مدعومة. اختر ملف Excel أو CSV.";
+    }
+  }
+
+  function loadSelectedSheet() {
+    if (!currentWorkbook) return;
+    const idx = parseInt(document.getElementById("sheetSelect").value, 10) || 0;
+    const sheetName = currentWorkbook.SheetNames[idx];
+    const ws = currentWorkbook.Sheets[sheetName];
+    rawRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+    autoDetectAndSave(sheetName);
+  }
+
+  function findHeaderRow(rows) {
+    for (let r = 0; r < Math.min(10, rows.length); r++) {
+      const joined = (rows[r] || []).join(" ");
+      if (joined.includes("اسم") || joined.includes("الكود") || joined.includes("كود")) {
+        return r;
+      }
+    }
+    return 0;
+  }
+
+  function detectCol(headers, keywords, fallback) {
+    for (let i = 0; i < headers.length; i++) {
+      const h = String(headers[i] || "").trim();
+      for (let k = 0; k < keywords.length; k++) {
+        if (h.includes(keywords[k])) return i;
+      }
+    }
+    return fallback;
+  }
+
+  function autoDetectAndSave(sheetLabel) {
+    if (!rawRows || rawRows.length < 2) {
+      document.getElementById("adminStatus").innerText = "الملف لا يحتوي على صفوف بيانات كافية.";
+      return;
+    }
+    headerRowIdx = findHeaderRow(rawRows);
+    const headers = rawRows[headerRowIdx] || [];
+
+    const iCode = detectCol(headers, ["الكود", "كود"], 2);
+    const iName = detectCol(headers, ["اسم الطالب", "الاسم", "اسم"], 1);
+    const iPin  = detectCol(headers, ["الرقم السري", "كلمة المرور", "سري", "pin"], -1);
+    const iLang = detectCol(headers, ["الأجنبية", "اللغة", "الثانية"], 10);
+    const iField = detectCol(headers, ["المجال", "النظام", "الشعبة"], 11);
+    const iClass = detectCol(headers, ["الفصل"], 12);
+    const iGrade = detectCol(headers, ["الصف"], 13);
+
+    const parsed = [];
+    for (let i = headerRowIdx + 1; i < rawRows.length; i++) {
+      const cols = rawRows[i];
+      if (!cols || !cols.length) continue;
+      const code = iCode >= 0 ? normalizeCode(cols[iCode]) : "";
+      const name = iName >= 0 ? String(cols[iName] || "").trim() : "";
+      if (!code) continue;
+      const filePin = iPin >= 0 ? normalizeCode(cols[iPin]) : "";
+      const pin = filePin || generatePin(code);
+      parsed.push({
+        code: code,
+        pin: pin,
+        name: name,
+        grade: iGrade >= 0 ? String(cols[iGrade] || "").trim() : "",
+        classroom: iClass >= 0 ? String(cols[iClass] || "").trim() : "",
+        lang2: iLang >= 0 ? String(cols[iLang] || "").trim() : "",
+        field: iField >= 0 ? String(cols[iField] || "").trim() : ""
+      });
+    }
+
+    students = parsed;
+    const savedOk = safeSave(STORAGE_STUDENTS, students);
+    const extra = (typeof sheetLabel === "string" && sheetLabel) ? " (من ورقة: " + sheetLabel + ")" : "";
+    const warn = savedOk ? "" : " — تحذير: المتصفح يمنع الحفظ الدائم لكن البيانات تعمل في الجلسة الحالية.";
+    document.getElementById("adminStatus").innerText = "تم استيراد " + students.length + " طالبة وتوليد الأرقام السرية بنجاح" + extra + "." + warn;
+  }
+
+  function searchStudent() {
+    if (!isRegOpen) {
+      showMsg("تم إغلاق التسجيل من قبل إدارة المدرسة.", "error");
+      return;
+    }
+
+    const code = normalizeCode(document.getElementById("codeInput").value);
+    const pin  = normalizeCode(document.getElementById("pinInput").value);
+
+    if (!code || !pin) {
+      document.getElementById("studentBox").classList.add("hidden");
+      showMsg("يرجى إدخال كود الطالبة والرقم السري معاً.", "error");
+      return;
+    }
+
+    const st = students.find(function(s) { return normalizeCode(s.code) === code; });
+    if (!st) {
+      document.getElementById("studentBox").classList.add("hidden");
+      showMsg("لم يتم العثور على طالبة بهذا الكود. تأكد من رفع الملف من لوحة الإدارة أولاً.", "error");
+      return;
+    }
+
+    if (normalizeCode(st.pin) !== pin) {
+      document.getElementById("studentBox").classList.add("hidden");
+      showMsg("الرقم السري غير صحيح. يرجى التأكد والمحاولة مرة أخرى.", "error");
+      return;
+    }
+
+    currentStudent = st;
+    document.getElementById("stName").innerText = st.name;
+    document.getElementById("stCode").innerText = st.code;
+    document.getElementById("stGrade").innerText = st.grade;
+    document.getElementById("stClass").innerText = st.classroom;
+    document.getElementById("stLang").innerText = st.lang2;
+    document.getElementById("studentBox").classList.remove("hidden");
+
+    const sysSel = document.getElementById("systemSelect");
+    const selControls = document.getElementById("selectionControls");
+
+    const existing = choices[st.code];
+    const editsCount = existing ? (existing.editsCount || 0) : 0;
+    const remainingEdits = Math.max(0, MAX_EDITS - editsCount);
+
+    if (existing && remainingEdits === 0) {
+      selControls.classList.add("hidden");
+      showMsg("تم استنفاد الحد الأقصى للتعديل (" + MAX_EDITS + " مرات) ولا يمكن التعديل: " + existing.system + " - " + existing.selection + " (" + existing.timestamp + ")", "warning");
+    } else {
+      selControls.classList.remove("hidden");
+      if (existing) {
+        sysSel.value = existing.system || "";
+        renderChoices();
+        const chSel = document.getElementById("choiceSelect");
+        if (chSel) chSel.value = existing.selection || "";
+        document.getElementById("saveBtn").innerText = "تحديث الاختيار (متبقي " + remainingEdits + " من " + MAX_EDITS + ")";
+        showMsg("اختيارك الحالي: " + existing.system + " — " + existing.selection + " (متبقي لكِ " + remainingEdits + " تعديل/تعديلات).", "warning");
+      } else {
+        sysSel.value = st.field.includes("بكالوريا") ? "بكالوريا" : (st.field.includes("عام") ? "ثانوية عامة" : "");
+        renderChoices();
+        document.getElementById("saveBtn").innerText = "تأكيد وحفظ";
+        showMsg("", "");
+      }
+    }
+  }
+
+  function renderChoices() {
+    const sys = document.getElementById("systemSelect").value;
+    const grade = (currentStudent && currentStudent.grade ? currentStudent.grade : "").trim();
+    const box = document.getElementById("choiceContainer");
+    if (!sys) { box.innerHTML = ""; return; }
+
+    if (sys === "بكالوريا") {
+      box.innerHTML =
+        '<label for="choiceSelect">اختاري مسار البكالوريا</label>' +
+        '<select id="choiceSelect">' +
+          '<option value="">-- اختاري المسار --</option>' +
+          '<option value="مسار الطب">مسار الطب</option>' +
+          '<option value="مسار الهندسة">مسار الهندسة</option>' +
+          '<option value="مسار إدارة الأعمال">مسار إدارة الأعمال</option>' +
+          '<option value="مسار الآداب">مسار الآداب</option>' +
+        '</select>';
+      return;
+    }
+
+    if (grade.includes("الثالث") || grade.includes("3")) {
+      box.innerHTML =
+        '<label for="choiceSelect">اختاري الشعبة (الصف الثالث - ثانوية عامة)</label>' +
+        '<select id="choiceSelect">' +
+          '<option value="">-- اختاري الشعبة --</option>' +
+          '<option value="علمي علوم">علمي علوم</option>' +
+          '<option value="علمي رياضة">علمي رياضة</option>' +
+          '<option value="أدبي">أدبي</option>' +
+        '</select>';
+    } else {
+      box.innerHTML =
+        '<label for="choiceSelect">تحديد المسار (الصف الثاني - ثانوية عامة)</label>' +
+        '<select id="choiceSelect">' +
+          '<option value="">-- اختاري الاختيار المعتمد --</option>' +
+          '<option value="مسار علمي">مسار علمي</option>' +
+          '<option value="مسار أدبي">مسار أدبي</option>' +
+        '</select>';
+    }
+  }
+
+  function sendToCloudForm(code, record) {
+    if (CLOUD_CONFIG.APPS_SCRIPT_URL) {
+      const payload = {
+        code: code,
+        name: record.name,
+        grade: record.grade,
+        classroom: record.classroom,
+        lang2: record.lang2 || "",
+        system: record.system,
+        selection: record.selection,
+        editsCount: record.editsCount || 0,
+        timestamp: record.timestamp
+      };
+      fetch(CLOUD_CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(function() {});
+      return true;
+    }
+    if (!CLOUD_CONFIG.FORM_ACTION_URL) return false;
+    const formData = new URLSearchParams();
+    const map = [
+      [CLOUD_CONFIG.ENTRY_CODE, code],
+      [CLOUD_CONFIG.ENTRY_NAME, record.name],
+      [CLOUD_CONFIG.ENTRY_GRADE, record.grade],
+      [CLOUD_CONFIG.ENTRY_CLASS, record.classroom],
+      [CLOUD_CONFIG.ENTRY_LANG2, record.lang2 || ""],
+      [CLOUD_CONFIG.ENTRY_SYSTEM, record.system],
+      [CLOUD_CONFIG.ENTRY_CHOICE, record.selection],
+      [CLOUD_CONFIG.ENTRY_TIME, record.timestamp]
+    ];
+    map.forEach(function(pair) {
+      if (pair[0]) formData.append(pair[0], pair[1]);
+    });
+    fetch(CLOUD_CONFIG.FORM_ACTION_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: formData.toString()
+    }).catch(function() {});
+    return true;
+  }
+
+  function saveChoice() {
+    if (!isRegOpen) {
+      showMsg("تم إغلاق التسجيل من قبل إدارة المدرسة.", "error");
+      return;
+    }
+    if (!currentStudent) return;
+    const prev = choices[currentStudent.code];
+    const prevEdits = prev ? (prev.editsCount || 0) : 0;
+    if (prev && prevEdits >= MAX_EDITS) {
+      document.getElementById("selectionControls").classList.add("hidden");
+      showMsg("تم استنفاد الحد الأقصى للتعديل (" + MAX_EDITS + " مرات) ولا يمكن التعديل.", "warning");
+      return;
+    }
+    const sys = document.getElementById("systemSelect").value;
+    const selEl = document.getElementById("choiceSelect");
+    const sel = selEl ? selEl.value : "";
+    if (!sys || !sel) {
+      showMsg("يرجى اختيار النظام ثم المسار أو الشعبة.", "error");
+      return;
+    }
+    const isUpdate = Boolean(prev);
+    const nextEdits = isUpdate ? (prevEdits + 1) : 0;
+    const record = {
+      name: currentStudent.name,
+      grade: currentStudent.grade,
+      classroom: currentStudent.classroom,
+      lang2: currentStudent.lang2,
+      system: sys,
+      selection: sel,
+      editsCount: nextEdits,
+      timestamp: new Date().toLocaleString("ar-EG")
+    };
+    choices[currentStudent.code] = record;
+    safeSave(STORAGE_CHOICES, choices);
+    const sent = sendToCloudForm(currentStudent.code, record);
+
+    const leftAfter = Math.max(0, MAX_EDITS - nextEdits);
+    if (leftAfter === 0) {
+      document.getElementById("selectionControls").classList.add("hidden");
+    } else {
+      document.getElementById("selectionControls").classList.remove("hidden");
+      document.getElementById("saveBtn").innerText = "تحديث الاختيار (متبقي " + leftAfter + " من " + MAX_EDITS + ")";
+    }
+
+    const cloudNote = sent ? " (تم الإرسال للمزامنة السحابية)" : "";
+    const editNote = leftAfter > 0
+      ? " (متبقي لكِ " + leftAfter + " تعديل/تعديلات)"
+      : " (تم قفل التعديل بعد استنفاد " + MAX_EDITS + " تعديلات)";
+    showMsg("تم حفظ الاختيار بنجاح: " + sys + " — " + sel + editNote + cloudNote, "success");
+  }
+
+  function downloadExcelCompatibleCSV(rows, filename) {
+    const csv = "\uFEFF" + rows.map(function(r) {
+      return r.map(function(v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  function exportPinsCSV() {
+    if (!students.length) {
+      document.getElementById("adminStatus").innerText = "لا توجد طالبات محمّلات لتصدير أرقامهن السرية.";
+      return;
+    }
+    const rows = [["م", "الكود", "الاسم", "الفصل", "الرقم السري"]];
+    students.forEach(function(s, idx) {
+      rows.push([idx + 1, s.code, s.name, s.classroom, s.pin]);
+    });
+    downloadExcelCompatibleCSV(rows, "كلمات المرور.csv");
+  }
+
+  function exportCSV() {
+    const rows = [["م", "الكود", "الاسم", "الصف", "الفصل", "اللغة الثانية", "النظام", "الاختيار", "عدد التعديلات", "وقت التسجيل"]];
+    Object.entries(choices).forEach(function(entry, idx) {
+      const code = entry[0], d = entry[1];
+      rows.push([idx + 1, code, d.name, d.grade, d.classroom, d.lang2 || "", d.system, d.selection, d.editsCount || 0, d.timestamp]);
+    });
+    downloadExcelCompatibleCSV(rows, "اختيار المسارات والشعب.csv");
+  }
+
+  function clearSavedChoices() {
+    if (!confirm("هل أنت متأكد من مسح كل الاختيارات المحفوظة على هذا الجهاز؟")) return;
+    choices = {};
+    try { localStorage.removeItem(STORAGE_CHOICES); } catch (e) {}
+    document.getElementById("adminStatus").innerText = "تم مسح الاختيارات المحفوظة.";
+  }
+</script>
+</body>
+</html>
